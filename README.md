@@ -1,6 +1,6 @@
 # URL Shortener Service
 
-- Author: [Richard McQuiston](mailto:richard.mcquiston@gmail.com)
+- Author: [Richard McQuiston](mailto:richard.mcquiston01@gmail.com)
 - Website: https://richardmcquiston.com/
 
 ## Table of Contents
