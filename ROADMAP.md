@@ -149,7 +149,7 @@ Goal: add links and get the short URL back.
 | Bearer middleware using SHA-256 plus `ConstantTimeCompare`; never log the header   | API   |
 | `POST /api/links`: 201 on create, 200 on duplicate URL without slug                | API   |
 | `GET /api/links` (`limit`, `offset`) and `GET /api/links/{slug}`                   | API   |
-| Error type mapping to `{"error","message"}` with the eight stable codes            | API   |
+| Error type mapping to `{"error","message"}` with the nine stable codes             | API   |
 | `http.MaxBytesReader` at 16 KB; `internal_error` hides detail, logs it server-side | API   |
 | Test suite: missing, wrong and correct key; every error code; duplicate handling   | QA    |
 
@@ -206,8 +206,8 @@ Goal: reproducible build and deploy artifacts.
 The app ships as a single self-contained container. Compose attaches it to one
 shared network so the existing Caddy container can reach it by service name
 (`shortlinks:8080`). The network name comes from `PROXY_NETWORK` in `.env`
-(default `hired-hand-net`, to be confirmed on the VPS with `docker network ls`
-or `docker inspect <caddy container>`). No host port is published.
+(default `hired-hand-net`, which matches the network Caddy uses in the platform
+repo; confirm on the VPS with `docker network ls`). No host port is published.
 
 Branches: `feature/docker`, `feature/ci`, `feature/backup`, `feature/docs`.
 
@@ -221,7 +221,7 @@ secrets; agents never see production secrets.
 | Create `.env` on the VPS (`TRUST_PROXY=true`, real `BASE_URL`)          | Owner         |
 | DNS A record for `go.richardmcquiston.com`                              | Owner         |
 | Set `PROXY_NETWORK` to the network Caddy uses (`docker network ls`)     | Owner         |
-| PR into `html2lvgl-platform` `dev` adding the Caddy block               | DevOps        |
+| PR into `html2lvgl-platform` `dev` adding the Caddy block (merged)      | DevOps        |
 | Promote `dev` to `main` (only when the owner asks)                      | Owner         |
 | Smoke test: add link via API, redirect, admin stats, restart keeps data | Owner + QA    |
 | Verify backup file appears and restores                                 | Owner         |
@@ -241,7 +241,7 @@ spec describes the API as shipped.
 | Describe `POST /api/links` (201 created, 200 existing), `GET /api/links`, `GET /api/links/{slug}`   | Docs  |
 | Bearer `Authorization` security scheme; `servers` entry driven by the production base URL           | Docs  |
 | Reusable schemas: `Link`, `LinkSummary`, `CreateLinkRequest`, `ErrorBody`                           | Docs  |
-| `ErrorBody.error` enum lists all eight stable codes; each response lists its possible codes         | Docs  |
+| `ErrorBody.error` enum lists all nine stable codes; each response lists its possible codes          | Docs  |
 | Examples taken from CLAUDE.md (request, 201 body, error body)                                       | Docs  |
 | Contract test: spec paths, status codes and error-code enum match the `httpapi` package             | QA    |
 | Spec checked by the contract test (no new dependency); an external OpenAPI linter in CI is optional | QA    |
@@ -268,7 +268,8 @@ Resolved:
 
 Still to confirm on the VPS:
 
-- The Docker network name Caddy uses (default `hired-hand-net`).
+- The Docker network name Caddy uses (default `hired-hand-net`, matches the
+  platform repo's compose file).
 
 ## Later (Non-Goals)
 
