@@ -1,6 +1,6 @@
 # URL Shortener Service
 
-- Author: [Richard McQuiston](mailto:richard.mcquiston@gmail.com)
+- Author: [Richard McQuiston](mailto:richard.mcquiston01@gmail.com)
 - Website: https://richardmcquiston.com/
 
 ## Table of Contents
@@ -44,7 +44,7 @@ setting (never its value). The database file and its folder are created on first
 - **Redirects:** `GET /{slug}` answers `302` to the target. `GET /` goes to `HOME_REDIRECT_URL` if set.
 - **Admin page:** open `/admin` and sign in with `ADMIN_PASSWORD`. The dashboard lists every link with
   click counts and has a form to add a link. Click a slug for its per-day stats and top referrers.
-  Sessions last 12 hours; five failed sign-ins from one address in 15 minutes locks that address out.
+  Sessions last 12 hours; five failed sign-ins from one address in 15 minutes lock that address out.
 - **JSON API:** send `Authorization: Bearer <API_KEY>` to `/api/*`.
 
   | Method and path                 | What it does                                                                                                       |
@@ -190,7 +190,7 @@ One container and one data folder. The container publishes no host port: the rev
    docker compose logs -f
    ```
 7. **Route the domain to it.** Add a block to the Caddyfile that serves the other sites on this server, then
-   reload Caddy:
+   restart Caddy (`docker compose restart caddy`; a reload can miss a changed bind-mounted file):
    ```text
    go.richardmcquiston.com {
        reverse_proxy shortlinks:8080
@@ -259,20 +259,18 @@ promoted to `main` only when the owner asks. See [ROADMAP.md](./ROADMAP.md) for 
 
 If this app, code, or repository has helped you or someone you know, please consider donating. I appreciate any help to offset the costs of development and/or AI Credits.
 
-[**Donate via Stripe**](https://donate.stripe.com/00w5kD3Gj1Xo9v7gVOcs800), or scan:
-
-[![Donate via Stripe](./donate.svg)](https://donate.stripe.com/00w5kD3Gj1Xo9v7gVOcs800)
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/P1V529Z7ZP)
 
 [Back to Top](#table-of-contents)
 
 ## License
 
-Apache 2
+Apache 2.0. See [LICENSE](./LICENSE).
 
 [Back to Top](#table-of-contents)
 
 ## Copyright
 
-(c)2026 Richard McQuiston. All rights reserved.
+(c)2026 Richard McQuiston. Licensed under Apache 2.0.
 
 [Back to Top](#table-of-contents)
